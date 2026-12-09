@@ -1,8 +1,8 @@
 # Translation stabilizers of binary Sidon pair sums
 
-**Release candidate RC1 — 8 December 2026. Not yet public or peer reviewed.**
+**Version 1.0.0 — prepared for public review, 10 December 2026. Not peer reviewed.**
 
-This is an AI-assisted mathematical research artifact for independent checking and scholarly discussion, not a claim of human-originated proof discovery, historical priority, or endorsement by any institution. Attribution and licensing require the maintainer's approval before release.
+This is an AI-assisted mathematical research artifact for independent checking and scholarly discussion, not a claim of human-originated proof discovery, historical priority, or endorsement by any institution. Maintained under the hosting GitHub account’s public pseudonym; no personal identity or institutional affiliation is asserted.
 
 ## Mathematical statement
 
@@ -27,12 +27,12 @@ lake exe cache get
 bash verify.sh
 ```
 
-The archive audit checks existing evidence only. The last command invokes Lean separately on both files; do not import them into a single file since declarations overlap. Do not run `lake update` on the locked revision. See VERIFICATION.md for distinctions between historical verification and this candidate workflow. The new workflow has not yet been executed in a fresh remote repository.
+The archive audit checks existing evidence only. The last command invokes Lean separately on both files; do not import them into a single file since declarations overlap. Do not run `lake update` on the locked revision. See VERIFICATION.md for distinctions between historical verification and this candidate workflow. Three supplied CI artifact sets pass the offline evidence audit, including the RC1 run; this packaging revision has not itself been run remotely.
 
 ## Review and citation
 
-After release, use GitHub Issues for exact theorem statements, prior references, proof objections, or reproduction failures. Cite a specific release/tag and a permanent archive identifier when available, not a moving branch. Suggested title: *Translation stabilizers of restricted sumsets of binary Sidon sets and an application to APN functions*, AI-assisted research artifact, RC1. Creator/maintainer attribution and a DOI have not been assigned in this candidate. No AI system is presented as an accountable author. Corrections will be recorded in versioned releases rather than silently replacing a result.
+After release, use GitHub Issues for exact theorem statements, prior references, proof objections, or reproduction failures. Cite a specific release/tag and a permanent archive identifier when available, not a moving branch. Suggested title: *Translation stabilizers of restricted sumsets of binary Sidon sets and an application to APN functions*, AI-assisted research artifact, v1.0.0. Attribute the artifact by title, version and the hosting repository’s maintainer account; no DOI or formal human author is assigned. No AI system is presented as an accountable author. Corrections will be recorded in versioned releases rather than silently replacing a result.
 
 ## Rights
 
-See LICENSE_RECOMMENDATION.md. No new license is granted by this candidate. Third-party dependencies retain their own licenses. This project is not affiliated with the OpenAI mathematics release or presented as university-endorsed research.
+See [LICENSE.md](LICENSE.md) for the split licensing terms and attribution. The maintainer must confirm distribution rights before uploading publicly. Third-party dependencies retain their own licenses. This project is not affiliated with the OpenAI mathematics release or presented as university-endorsed research.

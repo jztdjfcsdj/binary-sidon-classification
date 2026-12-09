@@ -7,7 +7,7 @@ This is a retrospective process description, not a raw prompt transcript or a co
 - A subsequent AI-generated Fourier divisibility argument reduced the possible size of a set with a nonzero period to a power of four. The earlier obstruction and the four-element case yielded the complete classification.
 - The human coordinator organized the verification, ran Lean Web, saved the actual sources and reports, created a private repository and ran two GitHub Actions builds, the second with committed locked dependencies.
 - Further AI-assisted literature checks identified the close connection with Carlet (2021), Mihaila–Thornburgh (2026), Thornburgh (2024/2025), de Resmini's design condition and perfect ternary arrays. The manuscript was revised to explain these precedents.
-- This candidate intentionally excludes additional research directions, including the Gold inverse strong D-property and leave-graph constraints. Their evidence and review status differ.
+- This release intentionally excludes additional research directions, including the Gold inverse strong D-property and leave-graph constraints. Their evidence and review status differ.
 
 Reconstructed task prompts, not verbatim transcripts: (1) look for structural constraints on hypothetical one-point APN modifications; (2) derive a general Sidon period obstruction and formalize it; (3) classify all sizes and check the exceptional case; (4) independently inspect the mathematics and compare prior literature; (5) build and archive a pinned reproducibility project.
 

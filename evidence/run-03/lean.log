@@ -1,0 +1,64 @@
+APNLean.lean:28:8: warning: automatically included section variable(s) unused in theorem `_private.APNLean.0.APNLean.cancel₂`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+APNLean.lean:40:8: warning: automatically included section variable(s) unused in theorem `_private.APNLean.0.APNLean.even_smul`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+APNLean.lean:47:8: warning: automatically included section variable(s) unused in theorem `_private.APNLean.0.APNLean.odd_smul`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+APNLean.lean:85:8: warning: automatically included section variable(s) unused in theorem `_private.APNLean.0.APNLean.card_pairs_through`:
+  [AddCommGroup V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+APNLean.lean:160:51: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'APNLean.sidon_pairSums_no_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+APNLean.lean:389:0: warning: automatically included section variable(s) unused in theorem `APNLean.card_graph`:
+  [AddCommGroup V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+APNLean.lean:395:0: warning: automatically included section variable(s) unused in theorem `APNLean.binary_prod`:
+  [DecidableEq V]
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+APNLean.lean:511:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+APNLean.lean:511:29: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+APNLean.lean:556:10: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ZMod.card]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'APNLean.graph_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APNLean.gamma_mem_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APNLean.apn_gamma_no_linear_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APNLean.apn_binary_vectors_no_linear_structure' depends on axioms: [propext, Classical.choice, Quot.sound]

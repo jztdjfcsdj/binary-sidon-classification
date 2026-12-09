@@ -12,7 +12,11 @@ Verified source SHA-256:
 - `SidonPeriodClassification.lean`: `e1019b62eec484950775bf17da8485f557466b256823247eedc5c9eb80b55b6e`
 - `lake-manifest.json`: `946e4a294dc7ecd92322f670eeb106c401799b3fc4d3b923868fdcc0bddda63b`
 
-These sources are byte-identical to the submitted source files and match the hashes enforced by the old verification scripts. The new candidate was prepared by static inspection of the sources and checking archived evidence, not by a new Lean build. Remote private history could not be re-read at preparation time. The supplied logs are not cryptographic attestations from GitHub; independent readers should rerun the proofs.
+These sources are byte-identical to the submitted source files and match the hashes enforced by the old verification scripts. This packaging revision was prepared by static inspection and checking archived evidence, not by a new Lean build. Remote private history could not be re-read at preparation time. The supplied logs are not cryptographic attestations from GitHub; independent readers should rerun the proofs.
+
+## Third archived run (RC1)
+
+The supplied RC1 CI artifact is included as `evidence/run-03`. Its five theorem/environment files are byte-identical to run-02, and its build log reports success (18357 jobs). Its `dependencies.txt` reports successful input-hash and nine dependency-revision checks. The offline audit checks all three sets; the remote run URL and commit association have not been independently retrieved. This version changes documentation and packaging, not the locked Lean inputs.
 
 ## Fresh run
 
@@ -26,4 +30,4 @@ These sources are byte-identical to the submitted source files and match the has
 
 See FORMALIZATION.md. No independent human peer review, bibliographic priority check, Lean kernel audit, comparator challenge, or fully hermetic rebuild of the toolchain is claimed. The new workflow checks resolved package commits but still uses versioned action tags, an Elan bootstrap from a moving upstream path and a runner image maintained by GitHub; these are not immutable supply-chain pins. Cache and network availability may change. An additional clean-source build and pinned bootstrap/action digests would strengthen the evidence. This package contains no dependencies or compiled binaries; upstream licenses apply to downloaded dependencies.
 
-`verification-lock.json` pins input bytes, while `SHA256SUMS.txt` describes the candidate distribution. The archived source and proof logs are historical evidence, not evidence that the RC1-specific wrapper has already run on GitHub.
+`verification-lock.json` pins input bytes, while `SHA256SUMS.txt` describes the candidate distribution. The third supplied archive contains RC1-specific dependency checks. None of the supplied logs independently authenticates the remote commit or proves that this final packaging revision has run on GitHub.

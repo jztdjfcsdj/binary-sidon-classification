@@ -46,8 +46,10 @@ if __name__=='__main__':
     if mode=='archive':
         for d in sorted((ROOT/'evidence').glob('run-*')): audit_logs(d)
         files=['classification.log','lean.log','lake-manifest.json','lean-version.txt','mathlib-commit.txt']
-        for f in files: require((ROOT/'evidence/run-01'/f).read_bytes()==(ROOT/'evidence/run-02'/f).read_bytes(),'archive mismatch '+f)
-        print('PASS: five archived files byte-identical; build logs checked separately')
+        for f in files:
+            for run in ('run-02','run-03'):
+                require((ROOT/'evidence/run-01'/f).read_bytes()==(ROOT/'evidence'/run/f).read_bytes(),'archive mismatch '+run+'/'+f)
+        print('PASS: five archived files byte-identical across three runs; build logs checked separately')
     elif mode=='deps': revisions()
     elif mode=='live': audit_logs(ROOT/'logs')
     elif mode!='inputs': raise SystemExit('Usage: audit.py [archive|inputs|deps|live]')
