@@ -1,0 +1,14 @@
+# Preserve exact bytes for verified sources, archived logs and pinned inputs.
+*.lean -text
+lake-manifest.json -text
+lakefile.toml -text
+lean-toolchain -text
+evidence/** -text
+*.pdf binary
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.tex text eol=lf
+
+verification-lock.json text eol=lf

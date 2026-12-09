@@ -1,0 +1,170 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[margin=0.98in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Translation stabilizers of restricted sumsets of binary Sidon sets},pdfauthor={},pdfsubject={AI-assisted research artifact; unrefereed release candidate RC1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\title[Periods of binary Sidon pair sums]{Translation stabilizers of restricted sumsets of binary Sidon sets and an application to APN functions}
+\author{}
+\date{8 December 2026 --- AI-assisted research artifact, release candidate RC1}
+\subjclass[2020]{11B13, 94A60}
+\keywords{Sidon sets, restricted sumsets, translation stabilizer, almost perfect nonlinear functions, linear structures}
+\begin{document}
+\begin{abstract}
+Let $A$ be an abelian group of exponent dividing two and let $S\subseteq A$ be a finite Sidon set with at least two elements. We classify the translation stabilizer of the set of sums of two distinct elements of $S$: it is trivial unless $|S|=4$, in which case its unique nonzero element is the sum of the elements of $S$. A character-sum argument forces the cardinality of a Sidon set with a nonzero period to be a power of four. A pair- and triple-partition argument excludes all such powers greater than four. As an application, the differential-spectrum indicator of every almost perfect nonlinear (APN) function $F\colon\mathbb F_2^n\to\mathbb F_2^n$ has no nontrivial linear structure for $n\geq3$, giving an answer to the mathematical question in Carlet's Open Problem 1 in this range. This artifact is predominantly AI-generated and has not undergone human peer review.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For an abelian group $A$ satisfying $2a=0$ for all $a\in A$, a finite subset $S$ is called a \emph{Sidon set} if the map from two-element subsets of $S$ to $A$ given by summation is injective. This is the restricted-pair convention appropriate in characteristic two; sums with repeated elements are not considered. Put
+\[
+ B(S)=\{x+y:x,y\in S,\ x\ne y\},\qquad
+ \Stab(B)=\{c\in A:B+c=B\}.
+\]
+In particular, $0\notin B(S)$. We study the translation stabilizer of this restricted sumset, without imposing a bound on the size of the ambient group or assuming that $S$ is maximal.
+
+A connection with cryptography is furnished by the graph of an almost perfect nonlinear (APN) function, which is a Sidon set. Its restricted sumset is the support of the differential-spectrum indicator $\gamma_F$. Carlet \cite[Open Problem 1]{carlet} asked whether $\gamma_F$ can have nontrivial linear structures for general APN functions. His Proposition 1 reduces the question to zero-valued structures in even dimension, and gives a characterization in terms of bent components. More recently, Mihaila and Thornburgh \cite[Section 7, Proposition 7.2]{mt} proved the nonexistence of such structures for plateaued APN functions in even dimension $n\geq4$.
+
+The relation between APN functions and Sidon sets has been explored extensively; see, for example, \cite{maximal,uniform,general}. In particular, \cite{uniform,mt} study the number of representations of an external point as a sum of three distinct points of a Sidon set (its exclude multiplicity). The argument below uses the disjointness of these triple representations, but obtains the required zero-sum identity directly from a hypothetical period, instead of imposing a degree condition. Combining this obstruction with a character-sum divisibility argument yields a complete classification for finite binary Sidon sets, not only graphs of functions.
+
+\section{Classification of translation stabilizers}
+\begin{lemma}\label{lem:div8}
+Let $A$ be an abelian group with $2a=0$ for all $a\in A$. Let $S\subseteq A$ be a finite Sidon set with $m=|S|>0$ and $8\mid m$. Then $\Stab(B(S))=\{0\}$.
+\end{lemma}
+\begin{proof}
+Write $B=B(S)$ and suppose that $c\ne0$ and $B+c=B$. Since $0\notin B$, we have $c\notin B$. By the Sidon property,
+\[
+ |B|=\binom{m}{2},\qquad
+ \sum_{b\in B}b=(m-1)\sum_{x\in S}x=\sum_{x\in S}x,
+\]
+where the last equality follows from $m$ being even and $2a=0$. Indeed, every element of $S$ occurs in exactly $m-1$ unordered pairs.
+
+Translation by $c$ is a fixed-point-free involution on $B$. Its orbits are pairs whose sum is $c$. The number of these orbits is $m(m-1)/4$, an even integer because $8\mid m$. Thus
+\begin{equation}\label{eq:zero}
+ \sum_{x\in S}x=\sum_{b\in B}b=0.
+\end{equation}
+
+Fix $s\in S$. For each $x\in S\setminus\{s\}$, the element $s+x+c$ belongs to $B$, so there is a unique unordered pair $\{y,z\}\subseteq S$ of distinct elements with $y+z=s+x+c$. This pair is disjoint from $\{s,x\}$: if the pairs coincide, then $c=0$; if they have exactly one common element, cancellation shows that $c$ is the sum of two distinct elements of $S$, contrary to $c\notin B$. Hence $\{x,y,z\}$ is a three-element subset of $S\setminus\{s\}$ with sum $s+c$.
+
+Any two such triples sharing an element are equal, since removing their common element produces two unordered pairs of equal sum and the Sidon property identifies those pairs. The collection of all triples in $S\setminus\{s\}$ with sum $s+c$ therefore partitions $S\setminus\{s\}$. If its cardinality is $\ell$, then $3\ell=m-1$, so $\ell$ is odd. Summing over this partition gives
+\[
+ \sum_{x\in S}x=s+\ell(s+c)=c.
+\]
+Together with \eqref{eq:zero}, this gives $c=0$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:fourpower}
+Let $S$ be a finite Sidon subset of $V=\F^N$ with $m=|S|\geq2$. If $B(S)$ has a nonzero period $c$, then $m$ is a positive power of four.
+\end{lemma}
+\begin{proof}
+Since $0\notin B(S)$, also $c\notin B(S)$. For a linear functional $\ell\in V^*$, set
+\[
+ W(\ell)=\sum_{s\in S}(-1)^{\ell(s)}\in\mathbb Z.
+\]
+Expanding the square and using the Sidon property gives
+\begin{equation}\label{eq:fourier}
+ W(\ell)^2=m+2\sum_{b\in B(S)}(-1)^{\ell(b)}.
+\end{equation}
+Let $H=\{\ell\in V^*: \ell(c)=1\}$. As $c\ne0$, $H$ is nonempty. For every $\ell\in H$, translation by $c$ changes the sign of each summand in the sum over $B(S)$ while permuting its elements. That sum is therefore zero. Thus $W(\ell)^2=m$ for every $\ell\in H$, and there exists a positive integer $r$ such that $m=r^2$ and $W(\ell)\in\{-r,r\}$ on $H$.
+
+Fix $s_0\in S$. Since $c\notin B(S)$, we have $s_0+c\notin S$. Character orthogonality gives the unnormalized inversion formula
+\[
+ \sum_{\ell\in V^*} W(\ell)(-1)^{\ell(u)}
+ =2^N\mathbf{1}_S(u)\qquad (u\in V).
+\]
+Indeed, after expanding $W$, the inner sum over $V^*$ is $2^N$ when $s+u=0$ and zero otherwise; in the latter case a character nontrivial at $s+u$ gives a sign-reversing pairing. Subtracting the formulas at $s_0$ and $s_0+c$ yields
+\[
+ \sum_{\ell\in V^*} W(\ell)
+ \bigl((-1)^{\ell(s_0)}-(-1)^{\ell(s_0+c)}\bigr)=2^N.
+\]
+The bracket vanishes when $\ell(c)=0$, and otherwise $W(\ell)=\pm r$. Hence every summand is divisible by $r$, so $r\mid 2^N$. Thus $r=2^k$ for an integer $k\geq0$. Since $m\geq2$, we have $k\geq1$, and $m=4^k$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $A$ be an abelian group satisfying $2a=0$ for all $a\in A$, and let $S\subseteq A$ be a finite Sidon set with $|S|\geq2$. Then
+\[
+ \Stab(B(S))=\begin{cases}
+ \{0,\sum_{s\in S}s\},& |S|=4,\\
+ \{0\},& |S|\ne4.
+ \end{cases}
+\]
+In the first case the sum of the elements of $S$ is nonzero.
+\end{theorem}
+\begin{proof}
+The finite set $S$ spans a finite binary vector space $U$ in $A$. Every period $c$ belongs to $U$: for any $b\in B(S)$, both $b$ and $b+c$ belong to $U$. Thus we may work in $U$ and apply Lemma~\ref{lem:fourpower} to any nonzero period. It forces $|S|=4^k$ for $k\geq1$. If $k\geq2$, then $8\mid |S|$, contradicting Lemma~\ref{lem:div8}. Consequently a nonzero period is possible only for $|S|=4$.
+
+If $|S|=4$, let $c_0=\sum_{s\in S}s$. The Sidon property implies $c_0\ne0$, since otherwise the sums of two complementary pairs would coincide. Translation by $c_0$ exchanges the sum of each pair with that of its complementary pair, so $c_0$ is a period. Finally, the stabilizer is a subgroup of $U$, hence has power-of-two order. Its translation action on the six-element set $B(S)$ is free, so its order divides six. It follows that the stabilizer has order two and equals $\{0,c_0\}$.
+\end{proof}
+
+\begin{remark}
+The assumption $|S|\geq2$ is necessary: for smaller sets the restricted sumset is empty and its stabilizer is the entire ambient group. The theorem concerns the restricted sumset, not $S+S$.
+\end{remark}
+
+\section{Application to APN functions}
+Let $V=\F^n$. A function $F\colon V\to V$ is APN if, for every $a\in V\setminus\{0\}$ and $b\in V$, the equation $F(x)+F(x+a)=b$ has at most two solutions. Write $G_F=\{(x,F(x)):x\in V\}$. Define $\gamma_F\colon V\times V\to\F$ by
+\[
+ \gamma_F(a,b)=\begin{cases}
+ 1,&a\ne0\text{ and }F(x)+F(x+a)=b\text{ for some }x\in V,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+A nontrivial linear structure of a Boolean function $g$ is a nonzero direction $c$ such that $g(z+c)+g(z)$ is constant as $z$ varies.
+
+\begin{corollary}\label{cor:apn}
+For every APN function $F\colon\F^n\to\F^n$ with $n\geq3$, the function $\gamma_F$ has no nontrivial linear structure.
+\end{corollary}
+\begin{proof}
+The graph $G_F$ is Sidon: two unordered pairs of distinct graph points having equal sum would correspond to two unordered pairs of inputs with the same nonzero difference $a$ and the same derivative value $b$. The two solutions $x$ and $x+a$ already exhaust the APN bound, so the pairs must coincide. Moreover, substituting $y=x+a$ shows directly that $\supp(\gamma_F)=B(G_F)$.
+
+Set $q=2^n$. The graph has cardinality $q\geq8$. A constant-zero derivative of $\gamma_F$ in a nonzero direction would make that direction a nonzero period of $B(G_F)$, contrary to Theorem~\ref{thm:main}. A constant-one derivative would send the support bijectively to its complement, forcing its cardinality to be $q^2/2$. However, the Sidon property gives
+\[
+ |\supp(\gamma_F)|=\binom q2=\frac{q^2-q}{2}<\frac{q^2}{2}.
+\]
+This excludes the other possible constant derivative as well.
+\end{proof}
+
+\begin{remark}
+In dimension two, the graph of any APN function has four elements, and Theorem~\ref{thm:main} gives the unique nonzero period of $\gamma_F$ as $\sum_{x\in\F^2}(x,F(x))=(0,\sum_xF(x))$. For example, $F(x_1,x_2)=(x_1x_2,0)$ has period $(0,(1,0))$. In dimension one the support has one point, so no nonzero period or antiperiod exists. For all positive dimensions the cardinality argument excludes antiperiods.
+\end{remark}
+
+\section{Relation to previous results}
+Corollary~\ref{cor:apn} gives a negative answer to the existence question in \cite[Open Problem 1]{carlet} for $n\geq3$. The range left open in the cited original discussion, apart from small-dimensional exceptions, is even $n\geq4$. The constant-one case and the odd-dimensional exclusion were already known \cite{carlet}; we include the cardinality argument for completeness. In \cite[Proposition 7.2]{mt}, the zero-sum identity for the graph follows from the degree bound for plateaued APN functions, followed by a triple-partition contradiction. Lemma~\ref{lem:div8} establishes that identity solely from the period hypothesis and $8\mid |S|$. Equation~\eqref{eq:fourier} is the Fourier form of the Sidon autocorrelation identity in \cite[Proposition 3.1 and Eq. (5)]{general}. The additional character-sum divisibility argument in Lemma~\ref{lem:fourpower} allows us to eliminate the cardinality restriction in the classification, apart from the four-element exception.
+
+There is also an alternative route to the APN application from earlier results. By \cite[Proposition 1]{carlet}, a nonzero period in even dimension forces every component indexed by a certain affine hyperplane not containing zero to be bent. That hyperplane spans the component index space; since bent functions in even dimension $n\geq4$ have degree at most $n/2$, all components then have degree at most $n/2$. The graph consequently sums to zero, and the triple-partition argument above gives a contradiction. This observation underlines the distinction between the general Sidon theorem and its APN application. The general theorem does not rely on bent functions or even on the existence of a graph representation. No assertion of historical priority is needed for the mathematical statements here.
+
+\paragraph{Connection with Steiner designs.}
+A hypothetical nonzero period $c$ also gives a Steiner $2$-design with point set $S$ and blocks the four-element subsets of sum $c$. Indeed, each pair has a unique complementary pair with sum shifted by $c$, and these pairs are disjoint by the argument in Lemma~\ref{lem:div8}. A linear functional $\ell$ with $\ell(c)=1$ defines a subset of points meeting every block in one or three points. A classical necessary condition due to de Resmini \cite{resmini}, as reported in Reid and Rosa \cite[Section 8, p.~12]{reidrosa}, is that a nontrivial Steiner $S(2,4,m)$ with such a subset has $m\equiv4\pmod{24}$ and square order. Combined with Lemma~\ref{lem:fourpower}, this already excludes $m=4^k$ for $k\geq2$. In particular, the nonexistence part of Theorem~\ref{thm:main} admits a short alternative deduction from classical design theory and character inversion. We retain the direct proof above to make the classification self-contained and to match the formalization.
+
+\paragraph{Connection with perfect ternary arrays.}
+Work in the finite span of $S$ and split it as $Q\oplus\langle c\rangle$. Since $c\notin B(S)$, projection onto $Q$ is injective on $S$. Assign a sign $(-1)^t$ to the projected point of each $(u,tc)\in S$, and let $f(u)=0$ off this projected set. The Sidon property and the period condition imply that every nonzero projected pair sum has either no representations or exactly two unordered representations, with opposite products of signs. Thus $\sum_{u\in Q}f(u)f(u+d)=0$ for $d\ne0$ and equals $m$ for $d=0$. This is the perfect ternary array condition (equivalently, a group-developed weighing matrix); see \cite{arasu}. Conversely, a nonempty signed support of size at least two with this autocorrelation and at most two unordered representations of every nonzero pair sum lifts to a Sidon set with period $c$: nonzero correlations cancel, so each occurring pair sum has exactly two representations with opposite signs. The classification therefore also excludes such signed supports except at size four. These connections locate the result within established theories and are not claims of priority for those theories.
+
+The result does not settle the conjecture that APN graphs are inclusion-maximal Sidon sets, equivalently the question of whether distinct APN functions can differ at exactly one input \cite{maximal,mt}.
+
+\newpage\section*{Formal verification and AI disclosure}
+The Lean 4 file \texttt{APNLean.lean} formalizes Lemma~\ref{lem:div8} and Corollary~\ref{cor:apn}. The Fourier argument, finite binary vector-space classification and four-element exception are formalized separately in \texttt{SidonPeriodClassification.lean}. Both sources passed interactive checks and two GitHub Actions runs (commits \texttt{0adec6a} and \texttt{4cf3378}), the latter with locked dependencies. Both used Lean 4.37.0-rc2 and Mathlib revision
+\begin{center}
+\texttt{0c200c9b54fe785fbaeea52be8f47c60245788bc}.
+\end{center}
+The dependency manifests and theorem-checking logs are identical across runs. Eight distinct declarations report only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} as axioms. The release candidate includes the exact sources, manifest and archived logs from those runs. The revised release workflow has not yet been independently executed. The arbitrary-group extension, full low-dimensional APN classification and the design and ternary-array observations remain paper deductions.
+
+The mathematical proof discovery, derivations, formalization and manuscript drafting were predominantly performed by generative AI. The human project coordinator managed the research direction, tasks and artifacts, and executed the interactive and repository-based verification. The coordinator is still studying the advanced mathematical arguments and does not claim independent understanding of every step. AI-assisted reviews are not human peer review. This artifact is intended for independent scrutiny and scholarly discussion. No historical priority, formal authorship or institutional or expert endorsement is asserted in this candidate.
+
+\begin{thebibliography}{9}
+\bibitem{carlet} C. Carlet, On the properties of the Boolean functions associated to the differential spectrum of general APN functions and their consequences, \emph{IEEE Trans. Inform. Theory} \textbf{67} (2021), 6926--6939. \href{https://doi.org/10.1109/TIT.2021.3081139}{doi:10.1109/TIT.2021.3081139}.
+\bibitem{maximal} C. Carlet, On APN functions whose graphs are maximal Sidon sets, in \emph{LATIN 2022: Theoretical Informatics}, Springer, 2022, pp. 243--254. \href{https://doi.org/10.1007/978-3-031-20624-5_15}{doi:10.1007/978-3-031-20624-5\_15}.
+\bibitem{mt} M. Mihaila and D. Thornburgh, On lower bounds for the distances between APN functions, \emph{Cryptography and Communications} (2026). \href{https://doi.org/10.1007/s12095-026-00908-9}{doi:10.1007/s12095-026-00908-9}.
+\bibitem{uniform} D. Thornburgh, Uniform exclude distributions of Sidon sets, preprint, 2024. \href{https://arxiv.org/abs/2407.11783}{arXiv:2407.11783}.
+\bibitem{general} D. Thornburgh, On generalizing cryptographic results to Sidon sets in $\mathbb F_2^n$, preprint, 2025. \href{https://arxiv.org/abs/2501.11184}{arXiv:2501.11184}.
+\bibitem{resmini} M. J. de Resmini, On $k$-sets of type $(m,n)$ in a Steiner system $S(2,l,v)$, in P. J. Cameron, J. W. P. Hirschfeld and D. R. Hughes (eds.), \emph{Finite Geometries and Designs}, London Math. Soc. Lecture Note Ser. 49, Cambridge University Press, 1981, pp. 104--113. \href{https://doi.org/10.1017/CBO9781107325579.013}{doi:10.1017/CBO9781107325579.013}.
+\bibitem{reidrosa} C. Reid and A. Rosa, Steiner systems $S(2,4,v)$ -- a survey, \emph{Electron. J. Combin.}, Dynamic Survey 18 (2010). \href{https://doi.org/10.37236/39}{doi:10.37236/39}.
+\bibitem{arasu} K. T. Arasu and J. F. Dillon, Perfect ternary arrays, in \emph{Difference Sets, Sequences and their Correlation Properties}, NATO Sci. Ser. C 542, Kluwer, 1999, pp. 1--15. \href{https://doi.org/10.1007/978-94-011-4459-9_1}{doi:10.1007/978-94-011-4459-9\_1}.
+\end{thebibliography}
+\end{document}

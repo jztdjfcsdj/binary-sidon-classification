@@ -1,0 +1,84 @@
+SidonPeriodClassification.lean:28:8: warning: automatically included section variable(s) unused in theorem `_private.SidonPeriodClassification.0.APNLean.cancel₂`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SidonPeriodClassification.lean:40:8: warning: automatically included section variable(s) unused in theorem `_private.SidonPeriodClassification.0.APNLean.even_smul`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SidonPeriodClassification.lean:47:8: warning: automatically included section variable(s) unused in theorem `_private.SidonPeriodClassification.0.APNLean.odd_smul`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SidonPeriodClassification.lean:85:8: warning: automatically included section variable(s) unused in theorem `_private.SidonPeriodClassification.0.APNLean.card_pairs_through`:
+  [AddCommGroup V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SidonPeriodClassification.lean:160:51: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'APNLean.sidon_pairSums_no_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+SidonPeriodClassification.lean:385:8: warning: automatically included section variable(s) unused in theorem `_private.SidonPeriodClassification.0.APNLean.sidon_mono_aux`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SidonPeriodClassification.lean:394:8: warning: automatically included section variable(s) unused in theorem `_private.SidonPeriodClassification.0.APNLean.pair_mem_aux`:
+  [AddCommGroup V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+SidonPeriodClassification.lean:465:29: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hy
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+SidonPeriodClassification.lean:542:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SidonPeriodClassification.lean:542:37: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SidonPeriodClassification.lean:642:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SidonPeriodClassification.lean:641:26: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bchi, bdot, sign2, ZMod.card]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SidonPeriodClassification.lean:729:63: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+SidonPeriodClassification.lean:729:74: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SidonPeriodClassification.lean:762:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SidonPeriodClassification.lean:762:29: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'APNLean.sidon_period_card_power_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APNLean.sidon_pairSums_period_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APNLean.sidon_four_exception' depends on axioms: [propext, Classical.choice, Quot.sound]

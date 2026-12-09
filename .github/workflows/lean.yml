@@ -1,0 +1,34 @@
+name: Verify locked Sidon and APN proofs
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit archived evidence and locked inputs
+        run: python3 scripts/audit.py archive
+      - name: Install Elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch locked dependencies and Mathlib cache
+        run: |
+          test -f lake-manifest.json
+          python3 scripts/audit.py inputs
+          lake exe cache get
+          python3 scripts/audit.py deps
+      - name: Check both standalone Lean sources and Lake build
+        run: bash verify.sh
+      - name: Archive new verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-verification
+          path: logs/
+          if-no-files-found: warn

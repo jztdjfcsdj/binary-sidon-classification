@@ -1,0 +1,3 @@
+# Reviewing this artifact
+
+After publication, a reviewer can file an issue with the release tag or commit, relevant theorem/line, precise objection or literature citation, and reproduction commands/logs where relevant. Distinguish mathematical counterexamples, formalization mismatch, prior art and exposition. Do not post personal correspondence without consent. The maintainer should acknowledge and triage substantial objections, correct or withdraw affected claims in a versioned update, and credit substantive contributions with permission. An issue or pull request does not constitute journal peer review.

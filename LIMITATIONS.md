@@ -1,0 +1,11 @@
+# Limitations and open review questions
+
+- This is an unrefereed AI-assisted research artifact. The human coordinator has not yet mastered all proof details. No professional mathematician's independent endorsement is asserted.
+- The mathematical claim has been subjected to AI-assisted scrutiny and the specified Lean declarations have archived machine-checking evidence; see FORMALIZATION.md for the exact scope. No claim of a new candidate CI run, full kernel audit, or verification of every paragraph is made.
+- No directly identical published classification was located in the public searches to date. This is not an exhaustive literature review or a declaration of priority. Private submissions, concurrent work, indexing delays, and equivalent statements in design/coding theory remain possible. The original 1981 de Resmini chapter was not inspected in full; the relevant condition is credited through the Reid–Rosa survey. The main proof is self-contained.
+- The APN corollary is a consequence of the Sidon theorem and also follows by combining prior spectral results and a triple-partition argument. It is not a claim to have solved all of Carlet's open problems. The four-element exception and degenerate empty pair-sum set are explicitly treated; the ordinary unrestricted sumset is not the object of this theorem.
+- The maximal-Sidon-graph / APN single-point modification conjecture is not solved. No claims about inverse Gold permutations or other candidate theorems are made by this release.
+- The archived proof checks are reproducible with the specified toolchain and lock subject to environment availability. The revised wrapper has yet to run in fresh CI. The process of AI discovery itself is not fully reproducible.
+- Attribution, rights and license remain undecided at candidate stage. The artifact does not establish exclusive legal rights in mathematical facts or certify institutional authorship.
+
+Questions for reviewers: Is the stated Sidon classification already known in equivalent language? Are there missing hypotheses or references? Is the APN application already a published or communicated consequence? Does the formal statement match the natural-language result? Can the locked checks be independently reproduced?

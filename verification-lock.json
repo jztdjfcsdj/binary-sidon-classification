@@ -1,0 +1,7 @@
+{
+  "APNLean.lean": "ea02c38a28ecbdf7e65739ad481b367291695fe93eddc068d324c3761afb2e49",
+  "SidonPeriodClassification.lean": "e1019b62eec484950775bf17da8485f557466b256823247eedc5c9eb80b55b6e",
+  "lake-manifest.json": "946e4a294dc7ecd92322f670eeb106c401799b3fc4d3b923868fdcc0bddda63b",
+  "lakefile.toml": "c0838294a4409976edaaaadf78f10a632bdc3064116aafa47136884d1d6bbd39",
+  "lean-toolchain": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24"
+}
